@@ -789,7 +789,7 @@
       <div class="toc-section-head"><span class="swatch context"></span> Context Engineering</div>
       <ol class="modules">
         <li><a href="#c1">Foundations: From Prompt to Context</a></li>
-        <li><a href="#c2">In-Context Learning as Substrate</a></li>
+        <li><a href="#c2">Selecting Examples at Inference Time</a></li>
         <li><a href="#c3">Retrieval-Augmented Generation</a></li>
         <li><a href="#c4">Long-Context Behavior &amp; Failures</a></li>
         <li><a href="#c5">Memory &amp; State Representations</a></li>
@@ -1241,19 +1241,16 @@
       <article class="module context" id="c2">
         <div class="module-header">
           <span class="module-num ui">Module 02</span>
-          <h3>In-Context Learning as the Substrate</h3>
+          <h3>Selecting Examples at Inference Time</h3>
         </div>
-        <p class="framing">Why context engineering works at all. ICL is the mechanism that lets information injected at inference time change model behavior without weight updates; understanding its mechanics determines what context-engineering interventions are even plausible.</p>
+        <p class="framing"><a href="#p2">Prompt Module 2</a> covers why demonstrations can change predictions without weight updates. Here the question is which demonstrations to retrieve for this input. A fixed set can cover the label space; the nearest examples may better match the query but all illustrate the same label.</p>
         <div class="readings">
           <p class="readings-title ui">Canonical readings</p>
           <ol>
-            <li><a href="https://arxiv.org/abs/2005.14165" class="citation" target="_blank" rel="noopener noreferrer">Brown et al., Language Models are Few-Shot Learners</a>, NeurIPS 2020. <span class="note">The GPT-3 paper, and the founding empirical observation.</span></li>
-            <li><a href="https://arxiv.org/abs/2201.11903" class="citation" target="_blank" rel="noopener noreferrer">Wei et al., Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>, NeurIPS 2022. <span class="note">The simplest demonstration that context shape changes output.</span></li>
-            <li><a href="https://arxiv.org/abs/2111.02080" class="citation" target="_blank" rel="noopener noreferrer">Xie et al., An Explanation of In-Context Learning as Implicit Bayesian Inference</a>, ICLR 2022. <span class="note">The canonical theoretical lens.</span></li>
-            <li><a href="https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html" class="citation" target="_blank" rel="noopener noreferrer">Olsson et al., In-context Learning and Induction Heads</a> (Anthropic, 2022). <span class="note">The mechanistic story.</span></li>
-            <li><a href="https://arxiv.org/abs/2202.12837" class="citation" target="_blank" rel="noopener noreferrer">Min et al., Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?</a>, EMNLP 2022. <span class="note">The unsettling result: label correctness matters less than label distribution.</span></li>
+            <li><a href="https://arxiv.org/abs/2101.06804" class="citation" target="_blank" rel="noopener noreferrer">Liu et al., What Makes Good In-Context Examples for GPT-3?</a> <span class="note">Read the comparison between random and nearest-neighbor selection.</span></li>
           </ol>
         </div>
+        <div class="lab"><span class="lab-tag ui">Lab</span><span class="lab-body">From one training pool, select a fixed set of examples for every query, then retrieve examples separately for each query. Keep the model, instruction, and example token budget fixed. Compare accuracy on the same held-out queries and inspect cases where changing the examples reversed the prediction.</span></div>
       </article>
 
       <article class="module context" id="c3">
@@ -1503,7 +1500,7 @@
             <li><a href="https://machinelearningmastery.com/the-roadmap-to-mastering-tool-calling-in-ai-agents/" class="citation" target="_blank" rel="noopener noreferrer">Bala Priya C, The Roadmap to Mastering Tool Calling in AI Agents</a> (2026). <span class="note">Failure modes and catalog scaling.</span></li>
           </ol>
         </div>
-        <div class="lab"><span class="lab-tag ui">Lab</span><span class="lab-body">Build a tool registry with three failure modes (bad args, missing resource, timeout) and observe how error message phrasing affects recovery.</span></div>
+        <div class="lab"><span class="lab-tag ui">Lab</span><span class="lab-body">Build a simulated <code>create_ticket</code> tool. Compare invalid arguments and a missing resource with two cases that return the same timeout: the request never reached the service, or the service created the ticket but the reply was lost. Design a retry contract that handles both. Grade recovery by inspecting the store: each valid request should leave exactly one ticket.</span></div>
       </article>
 
       <article class="module harness" id="h4">
@@ -1767,7 +1764,8 @@
         <p><strong>Third, what scaffolding's prediction would even have looked like, if true.</strong> As a closing exercise, have students articulate what evidence would convince them that the scaffold framing was right: some capability threshold past which the surrounding code becomes more confound than capability. The exercise sharpens their thinking about the relationship between model capability and system capability, and inoculates them against the easy assumption that improvements in either are improvements in both.</p>
 
         <h3 id="cap-lab">Final integrative lab</h3>
-        <p>Students bring forward the artifact each course produced &mdash; the prompts from the prompt course, the context-engineering pipeline from the context course, the harness from the harness course &mdash; and compose them into a single agent attacking a non-trivial task in a non-trivial environment. AppWorld or a custom domain works well. The deliverable is a paper about the system: students must report which design decisions belonged to which layer, which decisions cut across layers (and therefore which discipline's vocabulary fails to capture them), where the composition introduced behaviors none of the layers predicted, what their pass^k variance looks like over at least ten runs, and whether one failure-driven harness edit improved or regressed held-out performance. Claims must link back to source material, run artifacts, code revisions, and reproduced metrics.</p>
+        <p>Combine the prompts, context pipeline, and harness from the three courses into one agent. AppWorld or a custom domain works well. In the final paper, identify one decision specific to each layer, one that crossed layers, and a behavior that appeared only when the layers were combined.</p>
+        <p>Make one harness edit based on development failures. Evaluate both versions on the same held-out tasks, with ten independent attempts per task and version. Reset the environment between attempts. If a version succeeds <em>s</em> times on a task, estimate single-run success as <em>s</em>/10 and pass<sup>3</sup> (three successes in three attempts) as the fraction of the 120 possible triples of attempts that all succeeded. Average each metric across tasks. Report the change with a 95% paired bootstrap interval: resample tasks with replacement, keeping both versions together. Link claims to sources, run artifacts, code revisions, and reproduced metrics.</p>
 
         <p>The paper is the trilogy's exit exam. Students who can write it well will understand something most working practitioners miss: prompt, context, and harness engineering name adjacent regions of a single design surface, and the agent sits on top of all three.</p>
 
