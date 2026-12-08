@@ -1111,12 +1111,12 @@
           <span class="module-num ui">Module 08</span>
           <h3>Structured Output and Constrained Decoding</h3>
         </div>
-        <p class="framing">Machine-consumed output needs more than polite JSON instructions. Cover the spectrum from "ask nicely for JSON" to logit-masking with grammars.</p>
+        <p class="framing">Compare asking for JSON with constraining which tokens the decoder can emit. Suppose a receipt shows a subtotal of $40 and a total of $44. Both <code>{"total": 40}</code> and <code>{"total": 44}</code> satisfy a schema that requires a numeric total; only one answers the question. Evaluate the same receipts in both modes and report two rates over all attempts: how often the output satisfies the schema, and how often it also gives the correct total.</p>
         <div class="readings">
           <p class="readings-title ui">Canonical readings</p>
           <ol>
             <li><a href="https://arxiv.org/abs/2307.09702" class="citation" target="_blank" rel="noopener noreferrer">Willard &amp; Louf, Efficient Guided Generation for Large Language Models</a> (2023). <span class="note">The Outlines paper &mdash; FSM-based constrained decoding.</span></li>
-            <li><a href="https://arxiv.org/abs/2501.10868" class="citation" target="_blank" rel="noopener noreferrer">Geng et al., JSONSchemaBench: A Rigorous Benchmark of Structured Outputs for Language Models</a> (2025). <span class="note">Comparative evaluation of Outlines, Guidance, XGrammar, OpenAI structured outputs, Gemini.</span></li>
+            <li><a href="https://arxiv.org/abs/2501.10868" class="citation" target="_blank" rel="noopener noreferrer">Geng et al., JSONSchemaBench: A Rigorous Benchmark of Structured Outputs for Language Models</a> (2025). <span class="note">Distinguishes the constraints a decoder supports, the cost of enforcing them, and the quality of the answers it produces.</span></li>
             <li><a href="https://arxiv.org/abs/2408.02442" class="citation" target="_blank" rel="noopener noreferrer">Tam et al., Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models</a>, EMNLP 2024. <span class="note">The cautionary result: constraining format can degrade reasoning quality on the same task. Assign together with the Outlines paper to keep students honest.</span></li>
             <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" class="citation" target="_blank" rel="noopener noreferrer">Anthropic, Tool use overview.</a> <span class="note">Function calling as the production manifestation.</span></li>
           </ol>
