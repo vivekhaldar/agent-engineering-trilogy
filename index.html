@@ -1427,7 +1427,7 @@
             <li><a href="https://arxiv.org/abs/2507.02825" class="citation" target="_blank" rel="noopener noreferrer">Zhu et al., Establishing Best Practices for Building Rigorous Agentic Benchmarks</a> (2025). <span class="note">The same critical reading as in the harness course &mdash; assigned again because students need to internalize that evaluation results in this field are routinely overstated by 50-100% relative.</span></li>
           </ol>
         </div>
-        <div class="lab"><span class="lab-tag ui">Final Lab</span><span class="lab-body">Students take their semester project (some context-engineering pipeline of their choice &mdash; RAG, compaction, programmatic prompt construction, or a combination) and submit it against a held-out LongMemEval split, reporting variance across at least five runs.</span></div>
+        <div class="lab"><span class="lab-tag ui">Final Lab</span><span class="lab-body">Run your context pipeline on held-out LongMemEval questions and report accuracy and variance across at least five runs. For answerable questions, repeat with the same reader and prompt, replacing only the assembled history with the evidence sessions from the <a href="https://github.com/xiaowu0162/LongMemEval#-dataset-format">authors' oracle dataset</a>. Give the reader the conversation text, without answer keys or evidence labels. Inspect a question the oracle reader gets right but your pipeline misses: did the final context omit a required fact, or did the reader miss a fact that was present? Score abstention separately on the original histories.</span></div>
       </article>
 
       <div class="ped-notes">
