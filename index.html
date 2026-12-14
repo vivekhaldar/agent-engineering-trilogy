@@ -1081,12 +1081,12 @@
         <div class="readings">
           <p class="readings-title ui">Canonical readings</p>
           <ol>
-            <li><a href="https://arxiv.org/abs/2203.11171" class="citation" target="_blank" rel="noopener noreferrer">Wang et al., Self-Consistency Improves Chain-of-Thought Reasoning in Language Models</a>, ICLR 2023. <span class="note">The canonical paper; majority-vote over sampled CoT trajectories.</span></li>
+            <li><a href="https://arxiv.org/abs/2203.11171" class="citation" target="_blank" rel="noopener noreferrer">Wang et al., Self-Consistency Improves Chain-of-Thought Reasoning in Language Models</a>, ICLR 2023. <span class="note">Sample several reasoning paths for the same question. Each path casts one vote for its final answer, so different derivations can support the same answer.</span></li>
             <li><a href="https://arxiv.org/abs/2303.17651" class="citation" target="_blank" rel="noopener noreferrer">Madaan et al., Self-Refine: Iterative Refinement with Self-Feedback</a>, NeurIPS 2023. <span class="note">Same-model critique-and-revise as a prompting pattern.</span></li>
             <li><a href="https://arxiv.org/abs/2310.01798" class="citation" target="_blank" rel="noopener noreferrer">Huang et al., Large Language Models Cannot Self-Correct Reasoning Yet</a>, ICLR 2024. <span class="note">The critical counterpoint; without external feedback, self-refinement often degrades.</span></li>
           </ol>
         </div>
-        <div class="lab"><span class="lab-tag ui">Lab</span><span class="lab-body">Implement self-consistency on a small reasoning benchmark, vary the sample count, and plot the accuracy/cost curve. The lab gives students a real sense of when ensembling pays for itself.</span></div>
+        <div class="lab"><span class="lab-tag ui">Lab</span><span class="lab-body">On arithmetic questions, group equivalent final answers before counting votes. If five samples end in 0.5, 2, 1/2, 3, and 4, the vote selects 1/2 with two of five votes. Fix a tie rule before scoring. Plot voted-answer accuracy against token cost as the sample count grows, and compare it with the fraction of questions for which any sample was correct. The gap counts cases where sampling found the answer but voting lost it.</span></div>
       </article>
 
       <article class="module prompt" id="p7">
