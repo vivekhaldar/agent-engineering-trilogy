@@ -1158,7 +1158,7 @@
             <li><a href="https://arxiv.org/abs/2507.19457" class="citation" target="_blank" rel="noopener noreferrer">Agrawal et al., GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning</a> (2025). <span class="note">The current frontier.</span></li>
           </ol>
         </div>
-        <div class="lab"><span class="lab-tag ui">Lab</span><span class="lab-body">Take a hand-tuned prompt from Module 4 or 5 and optimize it with at least two different methods (e.g., APE + DSPy's MIPRO), reporting accuracy delta and search cost.</span></div>
+        <div class="lab"><span class="lab-tag ui">Lab</span><span class="lab-body">Freeze a hand-tuned prompt from Module 4 or 5 as the baseline. Give two optimizers (for example, APE and MIPRO) the same development examples and search budget. Let each select one candidate on validation examples. Freeze both candidates before scoring them and the baseline on the same untouched test examples with the same model. Report each candidate's accuracy gain over baseline on validation and on test, alongside its actual search cost. Does the validation winner still win on test?</span></div>
       </article>
 
       <article class="module prompt" id="p11">
